@@ -1,0 +1,2804 @@
+{
+  "_stage": "computed",
+  "projectId": "dzackgarza-python-type-stubs",
+  "project": {
+    "id": "dzackgarza-python-type-stubs",
+    "title": "Scientific Python type-stub architecture",
+    "metadata": {
+      "description": "Current source-derived architecture. Responsibilities, evidence, entrypoints, state, and source coverage are documented in ../../ARCHITECTURE.md."
+    }
+  },
+  "specification": {
+    "tags": {
+      "build": {
+        "color": "tomato"
+      },
+      "external": {
+        "color": "grass"
+      },
+      "legacy": {
+        "color": "blue"
+      },
+      "owned": {
+        "color": "ruby"
+      },
+      "test": {
+        "color": "orange"
+      }
+    },
+    "elements": {
+      "repository": {
+        "style": {}
+      },
+      "library": {
+        "style": {}
+      },
+      "subsystem": {
+        "style": {}
+      }
+    },
+    "relationships": {},
+    "deployments": {},
+    "metadataKeys": [
+      "evidence",
+      "sourcePaths",
+      "sourceRevision"
+    ],
+    "customColors": {}
+  },
+  "elements": {
+    "project": {
+      "metadata": {
+        "sourceRevision": "3bb6ad03a720f296dad15564071973c7f68c883f"
+      },
+      "style": {},
+      "tags": [
+        "owned"
+      ],
+      "description": {
+        "txt": "Static declaration sidecars for scientific Python libraries and their validation/maintenance tools."
+      },
+      "title": "python-type-stubs",
+      "kind": "repository",
+      "id": "project"
+    },
+    "checkers": {
+      "style": {},
+      "tags": [
+        "external"
+      ],
+      "description": {
+        "txt": "Consume static declarations, check runtime compatibility and format/lint source."
+      },
+      "title": "Mypy, Pyright and Ruff",
+      "kind": "library",
+      "id": "checkers"
+    },
+    "runtime": {
+      "style": {},
+      "tags": [
+        "external"
+      ],
+      "description": {
+        "txt": "Installed SymPy, scikit-learn/image, VisPy and dependencies supply executable behavior."
+      },
+      "title": "Scientific Python runtime libraries",
+      "kind": "library",
+      "id": "runtime"
+    },
+    "project.sympy": {
+      "style": {},
+      "tags": [
+        "owned"
+      ],
+      "description": {
+        "txt": "Typed interfaces for sympy; runtime implementations remain external."
+      },
+      "title": "sympy declarations",
+      "kind": "library",
+      "id": "project.sympy"
+    },
+    "project.sklearn": {
+      "style": {},
+      "tags": [
+        "owned"
+      ],
+      "description": {
+        "txt": "Typed interfaces for sklearn; runtime implementations remain external."
+      },
+      "title": "sklearn declarations",
+      "kind": "library",
+      "id": "project.sklearn"
+    },
+    "project.vispy": {
+      "style": {},
+      "tags": [
+        "owned"
+      ],
+      "description": {
+        "txt": "Typed interfaces for vispy; runtime implementations remain external."
+      },
+      "title": "vispy declarations",
+      "kind": "library",
+      "id": "project.vispy"
+    },
+    "project.skimage": {
+      "style": {},
+      "tags": [
+        "owned"
+      ],
+      "description": {
+        "txt": "Typed interfaces for skimage; runtime implementations remain external."
+      },
+      "title": "skimage declarations",
+      "kind": "library",
+      "id": "project.skimage"
+    },
+    "project.matplotlib": {
+      "style": {},
+      "tags": [
+        "owned",
+        "legacy"
+      ],
+      "description": {
+        "txt": "Typed interfaces for matplotlib; runtime implementations remain external."
+      },
+      "title": "matplotlib declarations",
+      "kind": "library",
+      "id": "project.matplotlib"
+    },
+    "project.validation": {
+      "metadata": {
+        "sourcePaths": [
+          "tests/",
+          "stubs/*/stubtest_allowlist.txt"
+        ]
+      },
+      "style": {},
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/python-type-stubs/blob/3bb6ad03a720f296dad15564071973c7f68c883f/tests/run_stubtest.py"
+        }
+      ],
+      "tags": [
+        "owned",
+        "test"
+      ],
+      "description": {
+        "txt": "Mypy/Pyright fixtures, stubtest orchestration and exact per-library allowlists."
+      },
+      "title": "Static and runtime-contract tests",
+      "kind": "subsystem",
+      "id": "project.validation"
+    },
+    "project.maintenance": {
+      "metadata": {
+        "sourcePaths": [
+          "utils/",
+          "tests/run_hygiene.py"
+        ]
+      },
+      "style": {},
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/python-type-stubs/blob/3bb6ad03a720f296dad15564071973c7f68c883f/utils/remove_private_re_exports.py"
+        }
+      ],
+      "tags": [
+        "owned"
+      ],
+      "description": {
+        "txt": "Identifier census and explicit Ruff-assisted private re-export rewriting."
+      },
+      "title": "Stub maintenance utilities",
+      "kind": "subsystem",
+      "id": "project.maintenance"
+    },
+    "project.packaging": {
+      "metadata": {
+        "sourcePaths": [
+          "pyproject.toml",
+          ".github/",
+          ".vscode/",
+          "justfile",
+          ".gitignore"
+        ]
+      },
+      "style": {},
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/python-type-stubs/blob/3bb6ad03a720f296dad15564071973c7f68c883f/pyproject.toml"
+        }
+      ],
+      "tags": [
+        "owned",
+        "build"
+      ],
+      "description": {
+        "txt": "Setuptools sidecar mappings, checker dependencies/options, platform CI and recipes."
+      },
+      "title": "Distribution and CI configuration",
+      "kind": "subsystem",
+      "id": "project.packaging"
+    },
+    "project.workflow": {
+      "metadata": {
+        "sourcePaths": ".specify/"
+      },
+      "style": {},
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/python-type-stubs/blob/3bb6ad03a720f296dad15564071973c7f68c883f/.specify/scripts/bash/setup-plan.sh"
+        }
+      ],
+      "tags": [
+        "owned",
+        "build"
+      ],
+      "description": {
+        "txt": "Feature/template resolution and bounded Markdown section workflow scripts/configuration."
+      },
+      "title": "Development workflow helpers",
+      "kind": "subsystem",
+      "id": "project.workflow"
+    },
+    "project.sympy.contracts": {
+      "metadata": {
+        "sourcePaths": "stubs/sympy-stubs/__init__.pyi"
+      },
+      "style": {},
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/python-type-stubs/blob/3bb6ad03a720f296dad15564071973c7f68c883f/stubs/sympy-stubs/__init__.pyi"
+        }
+      ],
+      "tags": [
+        "owned"
+      ],
+      "description": {
+        "txt": "Top-level symbolic API re-exports and package-level declarations."
+      },
+      "title": "Public SymPy exports",
+      "kind": "subsystem",
+      "id": "project.sympy.contracts"
+    },
+    "project.sympy.core": {
+      "metadata": {
+        "sourcePaths": "stubs/sympy-stubs/core/expr.pyi"
+      },
+      "style": {},
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/python-type-stubs/blob/3bb6ad03a720f296dad15564071973c7f68c883f/stubs/sympy-stubs/core/expr.pyi"
+        }
+      ],
+      "tags": [
+        "owned"
+      ],
+      "description": {
+        "txt": "Basic/Expr/Symbol hierarchy, logical predicates, assumptions and sets."
+      },
+      "title": "Expression and assumption contracts",
+      "kind": "subsystem",
+      "id": "project.sympy.core"
+    },
+    "project.sympy.algebra": {
+      "metadata": {
+        "sourcePaths": "stubs/sympy-stubs/polys/polytools.pyi"
+      },
+      "style": {},
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/python-type-stubs/blob/3bb6ad03a720f296dad15564071973c7f68c883f/stubs/sympy-stubs/polys/polytools.pyi"
+        }
+      ],
+      "tags": [
+        "owned"
+      ],
+      "description": {
+        "txt": "Polynomial domains/tools, matrices, quaternions and Lie-algebra APIs."
+      },
+      "title": "Algebra and matrix contracts",
+      "kind": "subsystem",
+      "id": "project.sympy.algebra"
+    },
+    "project.sympy.calculus": {
+      "metadata": {
+        "sourcePaths": "stubs/sympy-stubs/integrals/integrals.pyi"
+      },
+      "style": {},
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/python-type-stubs/blob/3bb6ad03a720f296dad15564071973c7f68c883f/stubs/sympy-stubs/integrals/integrals.pyi"
+        }
+      ],
+      "tags": [
+        "owned"
+      ],
+      "description": {
+        "txt": "Functions, derivatives, integrals, sums, series, simplification, solvers and holonomic APIs."
+      },
+      "title": "Calculus and equation contracts",
+      "kind": "subsystem",
+      "id": "project.sympy.calculus"
+    },
+    "project.sympy.geometry": {
+      "metadata": {
+        "sourcePaths": "stubs/sympy-stubs/tensor/tensor.pyi"
+      },
+      "style": {},
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/python-type-stubs/blob/3bb6ad03a720f296dad15564071973c7f68c883f/stubs/sympy-stubs/tensor/tensor.pyi"
+        }
+      ],
+      "tags": [
+        "owned"
+      ],
+      "description": {
+        "txt": "Geometry, differential geometry, tensors, vectors and physical-system types."
+      },
+      "title": "Geometric and physical contracts",
+      "kind": "subsystem",
+      "id": "project.sympy.geometry"
+    },
+    "project.sympy.discrete": {
+      "metadata": {
+        "sourcePaths": "stubs/sympy-stubs/combinatorics/permutations.pyi"
+      },
+      "style": {},
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/python-type-stubs/blob/3bb6ad03a720f296dad15564071973c7f68c883f/stubs/sympy-stubs/combinatorics/permutations.pyi"
+        }
+      ],
+      "tags": [
+        "owned"
+      ],
+      "description": {
+        "txt": "Combinatorics, number theory, discrete transforms, crypto and category diagrams."
+      },
+      "title": "Discrete algebra contracts",
+      "kind": "subsystem",
+      "id": "project.sympy.discrete"
+    },
+    "project.sympy.stats": {
+      "metadata": {
+        "sourcePaths": "stubs/sympy-stubs/stats/rv.pyi"
+      },
+      "style": {},
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/python-type-stubs/blob/3bb6ad03a720f296dad15564071973c7f68c883f/stubs/sympy-stubs/stats/rv.pyi"
+        }
+      ],
+      "tags": [
+        "owned"
+      ],
+      "description": {
+        "txt": "Random-variable and probability-distribution interfaces."
+      },
+      "title": "Probability contracts",
+      "kind": "subsystem",
+      "id": "project.sympy.stats"
+    },
+    "project.sympy.presentation": {
+      "metadata": {
+        "sourcePaths": "stubs/sympy-stubs/printing/str.pyi"
+      },
+      "style": {},
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/python-type-stubs/blob/3bb6ad03a720f296dad15564071973c7f68c883f/stubs/sympy-stubs/printing/str.pyi"
+        }
+      ],
+      "tags": [
+        "owned"
+      ],
+      "description": {
+        "txt": "Printers, plotting, code generation, interactive support and parsing APIs."
+      },
+      "title": "Parsing and presentation contracts",
+      "kind": "subsystem",
+      "id": "project.sympy.presentation"
+    },
+    "project.sympy.support": {
+      "metadata": {
+        "sourcePaths": "stubs/sympy-stubs/utilities/lambdify.pyi"
+      },
+      "style": {},
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/python-type-stubs/blob/3bb6ad03a720f296dad15564071973c7f68c883f/stubs/sympy-stubs/utilities/lambdify.pyi"
+        }
+      ],
+      "tags": [
+        "owned"
+      ],
+      "description": {
+        "txt": "Dispatch, unification, strategies, utilities, external adapters and test support."
+      },
+      "title": "Symbolic infrastructure contracts",
+      "kind": "subsystem",
+      "id": "project.sympy.support"
+    },
+    "project.sklearn.contracts": {
+      "metadata": {
+        "sourcePaths": "stubs/sklearn/base.pyi"
+      },
+      "style": {},
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/python-type-stubs/blob/3bb6ad03a720f296dad15564071973c7f68c883f/stubs/sklearn/base.pyi"
+        }
+      ],
+      "tags": [
+        "owned"
+      ],
+      "description": {
+        "txt": "BaseEstimator/mixins, cloning, shared aliases, configuration and exceptions."
+      },
+      "title": "Estimator base contracts",
+      "kind": "subsystem",
+      "id": "project.sklearn.contracts"
+    },
+    "project.sklearn.estimators": {
+      "metadata": {
+        "sourcePaths": "stubs/sklearn/linear_model/_base.pyi"
+      },
+      "style": {},
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/python-type-stubs/blob/3bb6ad03a720f296dad15564071973c7f68c883f/stubs/sklearn/linear_model/_base.pyi"
+        }
+      ],
+      "tags": [
+        "owned"
+      ],
+      "description": {
+        "txt": "Linear, tree/ensemble, clustering, neighbor, probabilistic and classification/regression estimators."
+      },
+      "title": "Estimator families",
+      "kind": "subsystem",
+      "id": "project.sklearn.estimators"
+    },
+    "project.sklearn.transforms": {
+      "metadata": {
+        "sourcePaths": "stubs/sklearn/preprocessing/_data.pyi"
+      },
+      "style": {},
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/python-type-stubs/blob/3bb6ad03a720f296dad15564071973c7f68c883f/stubs/sklearn/preprocessing/_data.pyi"
+        }
+      ],
+      "tags": [
+        "owned"
+      ],
+      "description": {
+        "txt": "Preprocessing, extraction/selection, imputation, decomposition and manifold/projection types."
+      },
+      "title": "Feature and representation transforms",
+      "kind": "subsystem",
+      "id": "project.sklearn.transforms"
+    },
+    "project.sklearn.modeling": {
+      "metadata": {
+        "sourcePaths": "stubs/sklearn/pipeline.pyi"
+      },
+      "style": {},
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/python-type-stubs/blob/3bb6ad03a720f296dad15564071973c7f68c883f/stubs/sklearn/pipeline.pyi"
+        }
+      ],
+      "tags": [
+        "owned"
+      ],
+      "description": {
+        "txt": "Composition, pipeline, search/CV, scoring/metrics, inspection and loss interfaces."
+      },
+      "title": "Pipeline and model evaluation",
+      "kind": "subsystem",
+      "id": "project.sklearn.modeling"
+    },
+    "project.sklearn.support": {
+      "metadata": {
+        "sourcePaths": "stubs/sklearn/utils/metadata_routing.pyi"
+      },
+      "style": {},
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/python-type-stubs/blob/3bb6ad03a720f296dad15564071973c7f68c883f/stubs/sklearn/utils/metadata_routing.pyi"
+        }
+      ],
+      "tags": [
+        "owned"
+      ],
+      "description": {
+        "txt": "Datasets, utilities/metadata routing, experimental imports and external/build/test helpers."
+      },
+      "title": "Learning-library infrastructure",
+      "kind": "subsystem",
+      "id": "project.sklearn.support"
+    },
+    "project.vispy.contracts": {
+      "metadata": {
+        "sourcePaths": "stubs/vispy/__init__.pyi"
+      },
+      "style": {},
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/python-type-stubs/blob/3bb6ad03a720f296dad15564071973c7f68c883f/stubs/vispy/__init__.pyi"
+        }
+      ],
+      "tags": [
+        "owned"
+      ],
+      "description": {
+        "txt": "Root exports and common type aliases."
+      },
+      "title": "VisPy public contracts",
+      "kind": "subsystem",
+      "id": "project.vispy.contracts"
+    },
+    "project.vispy.app": {
+      "metadata": {
+        "sourcePaths": "stubs/vispy/app/canvas.pyi"
+      },
+      "style": {},
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/python-type-stubs/blob/3bb6ad03a720f296dad15564071973c7f68c883f/stubs/vispy/app/canvas.pyi"
+        }
+      ],
+      "tags": [
+        "owned"
+      ],
+      "description": {
+        "txt": "Canvas lifecycle, event and application interfaces."
+      },
+      "title": "Application and canvas contracts",
+      "kind": "subsystem",
+      "id": "project.vispy.app"
+    },
+    "project.vispy.rendering": {
+      "metadata": {
+        "sourcePaths": "stubs/vispy/gloo/program.pyi"
+      },
+      "style": {},
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/python-type-stubs/blob/3bb6ad03a720f296dad15564071973c7f68c883f/stubs/vispy/gloo/program.pyi"
+        }
+      ],
+      "tags": [
+        "owned"
+      ],
+      "description": {
+        "txt": "GL context, programs, buffers, textures and GLSL resources."
+      },
+      "title": "GPU resource contracts",
+      "kind": "subsystem",
+      "id": "project.vispy.rendering"
+    },
+    "project.vispy.scene": {
+      "metadata": {
+        "sourcePaths": "stubs/vispy/scene/canvas.pyi"
+      },
+      "style": {},
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/python-type-stubs/blob/3bb6ad03a720f296dad15564071973c7f68c883f/stubs/vispy/scene/canvas.pyi"
+        }
+      ],
+      "tags": [
+        "owned"
+      ],
+      "description": {
+        "txt": "SceneCanvas, nodes/cameras/widgets and high-level plotting."
+      },
+      "title": "Scene and plotting contracts",
+      "kind": "subsystem",
+      "id": "project.vispy.scene"
+    },
+    "project.vispy.visuals": {
+      "metadata": {
+        "sourcePaths": "stubs/vispy/visuals/visual.pyi"
+      },
+      "style": {},
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/python-type-stubs/blob/3bb6ad03a720f296dad15564071973c7f68c883f/stubs/vispy/visuals/visual.pyi"
+        }
+      ],
+      "tags": [
+        "owned"
+      ],
+      "description": {
+        "txt": "Visual objects, transforms, meshes/geometry and colors."
+      },
+      "title": "Visual and geometry contracts",
+      "kind": "subsystem",
+      "id": "project.vispy.visuals"
+    },
+    "project.vispy.support": {
+      "metadata": {
+        "sourcePaths": "stubs/vispy/util/event.pyi"
+      },
+      "style": {},
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/python-type-stubs/blob/3bb6ad03a720f296dad15564071973c7f68c883f/stubs/vispy/util/event.pyi"
+        }
+      ],
+      "tags": [
+        "owned"
+      ],
+      "description": {
+        "txt": "Events/configuration, IO, external helpers and testing utilities."
+      },
+      "title": "Display infrastructure contracts",
+      "kind": "subsystem",
+      "id": "project.vispy.support"
+    },
+    "project.skimage.contracts": {
+      "metadata": {
+        "sourcePaths": "stubs/skimage/__init__.pyi"
+      },
+      "style": {},
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/python-type-stubs/blob/3bb6ad03a720f296dad15564071973c7f68c883f/stubs/skimage/__init__.pyi"
+        }
+      ],
+      "tags": [
+        "owned"
+      ],
+      "description": {
+        "txt": "Package-level exports and shared ndarray/type aliases."
+      },
+      "title": "Image-library public contracts",
+      "kind": "subsystem",
+      "id": "project.skimage.contracts"
+    },
+    "project.skimage.features": {
+      "metadata": {
+        "sourcePaths": "stubs/skimage/measure/_regionprops.pyi"
+      },
+      "style": {},
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/python-type-stubs/blob/3bb6ad03a720f296dad15564071973c7f68c883f/stubs/skimage/measure/_regionprops.pyi"
+        }
+      ],
+      "tags": [
+        "owned"
+      ],
+      "description": {
+        "txt": "Feature detection/description/matching, region properties and measurements."
+      },
+      "title": "Feature and measurement contracts",
+      "kind": "subsystem",
+      "id": "project.skimage.features"
+    },
+    "project.skimage.image": {
+      "metadata": {
+        "sourcePaths": "stubs/skimage/morphology/binary.pyi"
+      },
+      "style": {},
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/python-type-stubs/blob/3bb6ad03a720f296dad15564071973c7f68c883f/stubs/skimage/morphology/binary.pyi"
+        }
+      ],
+      "tags": [
+        "owned"
+      ],
+      "description": {
+        "txt": "Morphology, transforms and raster drawing interfaces."
+      },
+      "title": "Image operation contracts",
+      "kind": "subsystem",
+      "id": "project.skimage.image"
+    },
+    "project.skimage.support": {
+      "metadata": {
+        "sourcePaths": "stubs/skimage/_shared/utils.pyi"
+      },
+      "style": {},
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/python-type-stubs/blob/3bb6ad03a720f296dad15564071973c7f68c883f/stubs/skimage/_shared/utils.pyi"
+        }
+      ],
+      "tags": [
+        "owned"
+      ],
+      "description": {
+        "txt": "Lazy/version utilities, sample data, future interfaces and scripts."
+      },
+      "title": "Image-library infrastructure",
+      "kind": "subsystem",
+      "id": "project.skimage.support"
+    },
+    "project.matplotlib.contracts": {
+      "metadata": {
+        "sourcePaths": "stubs/matplotlib/__init__.pyi"
+      },
+      "style": {},
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/python-type-stubs/blob/3bb6ad03a720f296dad15564071973c7f68c883f/stubs/matplotlib/__init__.pyi"
+        }
+      ],
+      "tags": [
+        "owned"
+      ],
+      "description": {
+        "txt": "Configuration, utilities and package-level declarations retained in-tree."
+      },
+      "title": "Legacy plotting package contracts",
+      "kind": "subsystem",
+      "id": "project.matplotlib.contracts"
+    },
+    "project.matplotlib.plotting": {
+      "metadata": {
+        "sourcePaths": "stubs/matplotlib/figure.pyi"
+      },
+      "style": {},
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/python-type-stubs/blob/3bb6ad03a720f296dad15564071973c7f68c883f/stubs/matplotlib/figure.pyi"
+        }
+      ],
+      "tags": [
+        "owned"
+      ],
+      "description": {
+        "txt": "Pyplot, figures, axes/projections and layout."
+      },
+      "title": "Figure and axes contracts",
+      "kind": "subsystem",
+      "id": "project.matplotlib.plotting"
+    },
+    "project.matplotlib.artists": {
+      "metadata": {
+        "sourcePaths": "stubs/matplotlib/artist.pyi"
+      },
+      "style": {},
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/python-type-stubs/blob/3bb6ad03a720f296dad15564071973c7f68c883f/stubs/matplotlib/artist.pyi"
+        }
+      ],
+      "tags": [
+        "owned"
+      ],
+      "description": {
+        "txt": "Drawing artists, containers, legends, animations and widgets."
+      },
+      "title": "Artist and interaction contracts",
+      "kind": "subsystem",
+      "id": "project.matplotlib.artists"
+    },
+    "project.matplotlib.coordinates": {
+      "metadata": {
+        "sourcePaths": "stubs/matplotlib/transforms.pyi"
+      },
+      "style": {},
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/python-type-stubs/blob/3bb6ad03a720f296dad15564071973c7f68c883f/stubs/matplotlib/transforms.pyi"
+        }
+      ],
+      "tags": [
+        "owned"
+      ],
+      "description": {
+        "txt": "Transforms, paths, triangulation, axes/ticks/units and color mapping."
+      },
+      "title": "Coordinates and scales",
+      "kind": "subsystem",
+      "id": "project.matplotlib.coordinates"
+    },
+    "project.matplotlib.rendering": {
+      "metadata": {
+        "sourcePaths": "stubs/matplotlib/backend_bases.pyi"
+      },
+      "style": {},
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/python-type-stubs/blob/3bb6ad03a720f296dad15564071973c7f68c883f/stubs/matplotlib/backend_bases.pyi"
+        }
+      ],
+      "tags": [
+        "owned"
+      ],
+      "description": {
+        "txt": "Renderer/canvas backends, fonts, text/mathtext and TeX interfaces."
+      },
+      "title": "Backend and text contracts",
+      "kind": "subsystem",
+      "id": "project.matplotlib.rendering"
+    }
+  },
+  "relations": {
+    "1d2z84b": {
+      "metadata": {
+        "evidence": "pyproject.toml:tool.setuptools.package-dir"
+      },
+      "source": {
+        "model": "project.packaging"
+      },
+      "target": {
+        "model": "project.sympy"
+      },
+      "id": "1d2z84b",
+      "title": "Install sympy-stubs sidecar"
+    },
+    "m4rx6m": {
+      "metadata": {
+        "evidence": "pyproject.toml:tool.setuptools.package-dir"
+      },
+      "source": {
+        "model": "project.packaging"
+      },
+      "target": {
+        "model": "project.sklearn"
+      },
+      "id": "m4rx6m",
+      "title": "Install sklearn-stubs sidecar"
+    },
+    "1ra3v2k": {
+      "metadata": {
+        "evidence": "pyproject.toml:tool.setuptools.package-dir"
+      },
+      "source": {
+        "model": "project.packaging"
+      },
+      "target": {
+        "model": "project.skimage"
+      },
+      "id": "1ra3v2k",
+      "title": "Install skimage-stubs sidecar"
+    },
+    "w5q7px": {
+      "metadata": {
+        "evidence": "pyproject.toml:tool.setuptools.package-dir"
+      },
+      "source": {
+        "model": "project.packaging"
+      },
+      "target": {
+        "model": "project.vispy"
+      },
+      "id": "w5q7px",
+      "title": "Install vispy-stubs sidecar"
+    },
+    "1hkq7sk": {
+      "metadata": {
+        "evidence": "stubs/sympy-stubs/__init__.pyi"
+      },
+      "source": {
+        "model": "project.sympy.contracts"
+      },
+      "target": {
+        "model": "project.sympy.core"
+      },
+      "id": "1hkq7sk",
+      "title": "Re-export core expression types"
+    },
+    "pvb150": {
+      "metadata": {
+        "evidence": "polys/polytools.pyi:Poly(Basic); matrices/matrixbase.pyi"
+      },
+      "source": {
+        "model": "project.sympy.algebra"
+      },
+      "target": {
+        "model": "project.sympy.core"
+      },
+      "id": "pvb150",
+      "title": "Declare Poly and matrix expression bases"
+    },
+    "lhdgmh": {
+      "metadata": {
+        "evidence": "integrals/integrals.pyi imports"
+      },
+      "source": {
+        "model": "project.sympy.calculus"
+      },
+      "target": {
+        "model": "project.sympy.core"
+      },
+      "id": "lhdgmh",
+      "title": "Use expression/function declarations"
+    },
+    "1s2w3g": {
+      "metadata": {
+        "evidence": "tensor/tensor.pyi imports"
+      },
+      "source": {
+        "model": "project.sympy.geometry"
+      },
+      "target": {
+        "model": "project.sympy.algebra"
+      },
+      "id": "1s2w3g",
+      "title": "Refer to matrix and array declarations"
+    },
+    "1ub4o3p": {
+      "metadata": {
+        "evidence": "sklearn/linear_model/_base.pyi"
+      },
+      "source": {
+        "model": "project.sklearn.estimators"
+      },
+      "target": {
+        "model": "project.sklearn.contracts"
+      },
+      "id": "1ub4o3p",
+      "title": "Inherit estimator/mixin interfaces"
+    },
+    "14d7u90": {
+      "metadata": {
+        "evidence": "sklearn/preprocessing/_data.pyi"
+      },
+      "source": {
+        "model": "project.sklearn.transforms"
+      },
+      "target": {
+        "model": "project.sklearn.contracts"
+      },
+      "id": "14d7u90",
+      "title": "Inherit transformer/estimator interfaces"
+    },
+    "wxvhh1": {
+      "metadata": {
+        "evidence": "sklearn/pipeline.pyi; model_selection/_search.pyi"
+      },
+      "source": {
+        "model": "project.sklearn.modeling"
+      },
+      "target": {
+        "model": "project.sklearn.contracts"
+      },
+      "id": "wxvhh1",
+      "title": "Compose and parameterize estimators"
+    },
+    "cl6yf7": {
+      "metadata": {
+        "evidence": "vispy/scene/canvas.pyi:SceneCanvas(app.Canvas,Frozen)"
+      },
+      "source": {
+        "model": "project.vispy.scene"
+      },
+      "target": {
+        "model": "project.vispy.app"
+      },
+      "id": "cl6yf7",
+      "title": "Declare SceneCanvas extending Canvas"
+    },
+    "3gz4wm": {
+      "metadata": {
+        "evidence": "vispy/app/canvas.pyi:GLContext import"
+      },
+      "source": {
+        "model": "project.vispy.app"
+      },
+      "target": {
+        "model": "project.vispy.rendering"
+      },
+      "id": "3gz4wm",
+      "title": "Refer to GLContext"
+    },
+    "1be5r4j": {
+      "metadata": {
+        "evidence": "vispy/visuals/visual.pyi imports"
+      },
+      "source": {
+        "model": "project.vispy.visuals"
+      },
+      "target": {
+        "model": "project.vispy.rendering"
+      },
+      "id": "1be5r4j",
+      "title": "Refer to GPU program resources"
+    },
+    "1pv757a": {
+      "metadata": {
+        "evidence": "matplotlib/figure.pyi and axes declarations"
+      },
+      "source": {
+        "model": "project.matplotlib.plotting"
+      },
+      "target": {
+        "model": "project.matplotlib.artists"
+      },
+      "id": "1pv757a",
+      "title": "Expose artist-based plotting objects"
+    },
+    "1kv8lkw": {
+      "metadata": {
+        "evidence": "matplotlib/artist.pyi:RendererBase/MouseEvent"
+      },
+      "source": {
+        "model": "project.matplotlib.artists"
+      },
+      "target": {
+        "model": "project.matplotlib.rendering"
+      },
+      "id": "1kv8lkw",
+      "title": "Refer to renderer and event contracts"
+    },
+    "1xq1hru": {
+      "metadata": {
+        "evidence": "matplotlib/artist.pyi:transform imports"
+      },
+      "source": {
+        "model": "project.matplotlib.artists"
+      },
+      "target": {
+        "model": "project.matplotlib.coordinates"
+      },
+      "id": "1xq1hru",
+      "title": "Refer to transform and bounding-box contracts"
+    },
+    "1btncy1": {
+      "metadata": {
+        "evidence": "tests/run_tests.py; tests/run_stubtest.py"
+      },
+      "source": {
+        "model": "project.validation"
+      },
+      "target": {
+        "model": "checkers"
+      },
+      "id": "1btncy1",
+      "title": "Run static analysis and mypy.stubtest"
+    },
+    "lusf12": {
+      "metadata": {
+        "evidence": "tests/run_stubtest.py:run_stubtest; pyproject.toml:tests dependency group"
+      },
+      "source": {
+        "model": "project.validation"
+      },
+      "target": {
+        "model": "runtime"
+      },
+      "id": "lusf12",
+      "title": "Import installed libraries for stubtest"
+    },
+    "12bvrh9": {
+      "metadata": {
+        "evidence": "utils/remove_private_re_exports.py; tests/run_hygiene.py"
+      },
+      "source": {
+        "model": "project.maintenance"
+      },
+      "target": {
+        "model": "checkers"
+      },
+      "id": "12bvrh9",
+      "title": "Run explicit Ruff mutation/formatting commands"
+    },
+    "1c3a0ek": {
+      "metadata": {
+        "evidence": ".github/workflows/test.yml"
+      },
+      "source": {
+        "model": "project.packaging"
+      },
+      "target": {
+        "model": "project.validation"
+      },
+      "id": "1c3a0ek",
+      "title": "Execute platform checker/stubtest workflow"
+    }
+  },
+  "globals": {
+    "predicates": {},
+    "dynamicPredicates": {},
+    "styles": {}
+  },
+  "views": {
+    "index": {
+      "_type": "element",
+      "tags": null,
+      "links": null,
+      "_stage": "computed",
+      "sourcePath": "model.c4",
+      "description": null,
+      "title": "Sidecar declaration packages and tooling",
+      "id": "index",
+      "autoLayout": {
+        "direction": "TB"
+      },
+      "edges": [
+        {
+          "id": "15mdggt",
+          "parent": null,
+          "source": "project",
+          "target": "checkers",
+          "label": "[...]",
+          "relations": [
+            "1btncy1",
+            "12bvrh9"
+          ],
+          "color": "gray",
+          "line": "dashed",
+          "head": "normal"
+        },
+        {
+          "id": "1d5ejj7",
+          "parent": null,
+          "source": "project",
+          "target": "runtime",
+          "label": "Import installed libraries for stubtest",
+          "relations": [
+            "lusf12"
+          ],
+          "color": "gray",
+          "line": "dashed",
+          "head": "normal"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "project",
+          "parent": null,
+          "level": 0,
+          "children": [],
+          "inEdges": [],
+          "outEdges": [
+            "15mdggt",
+            "1d5ejj7"
+          ],
+          "title": "python-type-stubs",
+          "modelRef": "project",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Static declaration sidecars for scientific Python libraries and their validation/maintenance tools."
+          },
+          "tags": [
+            "owned"
+          ],
+          "metadata": {
+            "sourceRevision": "3bb6ad03a720f296dad15564071973c7f68c883f"
+          },
+          "kind": "repository"
+        },
+        {
+          "id": "checkers",
+          "parent": null,
+          "level": 0,
+          "children": [],
+          "inEdges": [
+            "15mdggt"
+          ],
+          "outEdges": [],
+          "title": "Mypy, Pyright and Ruff",
+          "modelRef": "checkers",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Consume static declarations, check runtime compatibility and format/lint source."
+          },
+          "tags": [
+            "external"
+          ],
+          "kind": "library"
+        },
+        {
+          "id": "runtime",
+          "parent": null,
+          "level": 0,
+          "children": [],
+          "inEdges": [
+            "1d5ejj7"
+          ],
+          "outEdges": [],
+          "title": "Scientific Python runtime libraries",
+          "modelRef": "runtime",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Installed SymPy, scikit-learn/image, VisPy and dependencies supply executable behavior."
+          },
+          "tags": [
+            "external"
+          ],
+          "kind": "library"
+        }
+      ],
+      "hash": "QJXA_gUyVLIlz_pHb-3tUc4sXpeEbG47MrgpA7QsP9Q"
+    },
+    "sympy": {
+      "_type": "element",
+      "tags": null,
+      "links": null,
+      "viewOf": "project.sympy",
+      "_stage": "computed",
+      "sourcePath": "model.c4",
+      "description": null,
+      "title": "Symbolic mathematics declaration families",
+      "id": "sympy",
+      "autoLayout": {
+        "direction": "TB"
+      },
+      "edges": [
+        {
+          "id": "4nkkts",
+          "parent": null,
+          "source": "project.sympy.contracts",
+          "target": "project.sympy.core",
+          "label": "Re-export core expression types",
+          "relations": [
+            "1hkq7sk"
+          ],
+          "color": "gray",
+          "line": "dashed",
+          "head": "normal"
+        },
+        {
+          "id": "1yv2zn3",
+          "parent": null,
+          "source": "project.sympy.algebra",
+          "target": "project.sympy.core",
+          "label": "Declare Poly and matrix expression bases",
+          "relations": [
+            "pvb150"
+          ],
+          "color": "gray",
+          "line": "dashed",
+          "head": "normal"
+        },
+        {
+          "id": "21pvxf",
+          "parent": null,
+          "source": "project.sympy.calculus",
+          "target": "project.sympy.core",
+          "label": "Use expression/function declarations",
+          "relations": [
+            "lhdgmh"
+          ],
+          "color": "gray",
+          "line": "dashed",
+          "head": "normal"
+        },
+        {
+          "id": "fwapn2",
+          "parent": null,
+          "source": "project.sympy.geometry",
+          "target": "project.sympy.algebra",
+          "label": "Refer to matrix and array declarations",
+          "relations": [
+            "1s2w3g"
+          ],
+          "color": "gray",
+          "line": "dashed",
+          "head": "normal"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "project.sympy.contracts",
+          "parent": null,
+          "level": 0,
+          "children": [],
+          "inEdges": [],
+          "outEdges": [
+            "4nkkts"
+          ],
+          "title": "Public SymPy exports",
+          "modelRef": "project.sympy.contracts",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Top-level symbolic API re-exports and package-level declarations."
+          },
+          "tags": [
+            "owned"
+          ],
+          "metadata": {
+            "sourcePaths": "stubs/sympy-stubs/__init__.pyi"
+          },
+          "links": [
+            {
+              "url": "https://github.com/dzackgarza/python-type-stubs/blob/3bb6ad03a720f296dad15564071973c7f68c883f/stubs/sympy-stubs/__init__.pyi"
+            }
+          ],
+          "kind": "subsystem"
+        },
+        {
+          "id": "project.sympy.calculus",
+          "parent": null,
+          "level": 0,
+          "children": [],
+          "inEdges": [],
+          "outEdges": [
+            "21pvxf"
+          ],
+          "title": "Calculus and equation contracts",
+          "modelRef": "project.sympy.calculus",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Functions, derivatives, integrals, sums, series, simplification, solvers and holonomic APIs."
+          },
+          "tags": [
+            "owned"
+          ],
+          "metadata": {
+            "sourcePaths": "stubs/sympy-stubs/integrals/integrals.pyi"
+          },
+          "links": [
+            {
+              "url": "https://github.com/dzackgarza/python-type-stubs/blob/3bb6ad03a720f296dad15564071973c7f68c883f/stubs/sympy-stubs/integrals/integrals.pyi"
+            }
+          ],
+          "kind": "subsystem"
+        },
+        {
+          "id": "project.sympy.geometry",
+          "parent": null,
+          "level": 0,
+          "children": [],
+          "inEdges": [],
+          "outEdges": [
+            "fwapn2"
+          ],
+          "title": "Geometric and physical contracts",
+          "modelRef": "project.sympy.geometry",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Geometry, differential geometry, tensors, vectors and physical-system types."
+          },
+          "tags": [
+            "owned"
+          ],
+          "metadata": {
+            "sourcePaths": "stubs/sympy-stubs/tensor/tensor.pyi"
+          },
+          "links": [
+            {
+              "url": "https://github.com/dzackgarza/python-type-stubs/blob/3bb6ad03a720f296dad15564071973c7f68c883f/stubs/sympy-stubs/tensor/tensor.pyi"
+            }
+          ],
+          "kind": "subsystem"
+        },
+        {
+          "id": "project.sympy.algebra",
+          "parent": null,
+          "level": 0,
+          "children": [],
+          "inEdges": [
+            "fwapn2"
+          ],
+          "outEdges": [
+            "1yv2zn3"
+          ],
+          "title": "Algebra and matrix contracts",
+          "modelRef": "project.sympy.algebra",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Polynomial domains/tools, matrices, quaternions and Lie-algebra APIs."
+          },
+          "tags": [
+            "owned"
+          ],
+          "metadata": {
+            "sourcePaths": "stubs/sympy-stubs/polys/polytools.pyi"
+          },
+          "links": [
+            {
+              "url": "https://github.com/dzackgarza/python-type-stubs/blob/3bb6ad03a720f296dad15564071973c7f68c883f/stubs/sympy-stubs/polys/polytools.pyi"
+            }
+          ],
+          "kind": "subsystem"
+        },
+        {
+          "id": "project.sympy.core",
+          "parent": null,
+          "level": 0,
+          "children": [],
+          "inEdges": [
+            "4nkkts",
+            "1yv2zn3",
+            "21pvxf"
+          ],
+          "outEdges": [],
+          "title": "Expression and assumption contracts",
+          "modelRef": "project.sympy.core",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Basic/Expr/Symbol hierarchy, logical predicates, assumptions and sets."
+          },
+          "tags": [
+            "owned"
+          ],
+          "metadata": {
+            "sourcePaths": "stubs/sympy-stubs/core/expr.pyi"
+          },
+          "links": [
+            {
+              "url": "https://github.com/dzackgarza/python-type-stubs/blob/3bb6ad03a720f296dad15564071973c7f68c883f/stubs/sympy-stubs/core/expr.pyi"
+            }
+          ],
+          "kind": "subsystem"
+        },
+        {
+          "id": "project.sympy.discrete",
+          "parent": null,
+          "level": 0,
+          "children": [],
+          "inEdges": [],
+          "outEdges": [],
+          "title": "Discrete algebra contracts",
+          "modelRef": "project.sympy.discrete",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Combinatorics, number theory, discrete transforms, crypto and category diagrams."
+          },
+          "tags": [
+            "owned"
+          ],
+          "metadata": {
+            "sourcePaths": "stubs/sympy-stubs/combinatorics/permutations.pyi"
+          },
+          "links": [
+            {
+              "url": "https://github.com/dzackgarza/python-type-stubs/blob/3bb6ad03a720f296dad15564071973c7f68c883f/stubs/sympy-stubs/combinatorics/permutations.pyi"
+            }
+          ],
+          "kind": "subsystem"
+        },
+        {
+          "id": "project.sympy.stats",
+          "parent": null,
+          "level": 0,
+          "children": [],
+          "inEdges": [],
+          "outEdges": [],
+          "title": "Probability contracts",
+          "modelRef": "project.sympy.stats",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Random-variable and probability-distribution interfaces."
+          },
+          "tags": [
+            "owned"
+          ],
+          "metadata": {
+            "sourcePaths": "stubs/sympy-stubs/stats/rv.pyi"
+          },
+          "links": [
+            {
+              "url": "https://github.com/dzackgarza/python-type-stubs/blob/3bb6ad03a720f296dad15564071973c7f68c883f/stubs/sympy-stubs/stats/rv.pyi"
+            }
+          ],
+          "kind": "subsystem"
+        },
+        {
+          "id": "project.sympy.presentation",
+          "parent": null,
+          "level": 0,
+          "children": [],
+          "inEdges": [],
+          "outEdges": [],
+          "title": "Parsing and presentation contracts",
+          "modelRef": "project.sympy.presentation",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Printers, plotting, code generation, interactive support and parsing APIs."
+          },
+          "tags": [
+            "owned"
+          ],
+          "metadata": {
+            "sourcePaths": "stubs/sympy-stubs/printing/str.pyi"
+          },
+          "links": [
+            {
+              "url": "https://github.com/dzackgarza/python-type-stubs/blob/3bb6ad03a720f296dad15564071973c7f68c883f/stubs/sympy-stubs/printing/str.pyi"
+            }
+          ],
+          "kind": "subsystem"
+        },
+        {
+          "id": "project.sympy.support",
+          "parent": null,
+          "level": 0,
+          "children": [],
+          "inEdges": [],
+          "outEdges": [],
+          "title": "Symbolic infrastructure contracts",
+          "modelRef": "project.sympy.support",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Dispatch, unification, strategies, utilities, external adapters and test support."
+          },
+          "tags": [
+            "owned"
+          ],
+          "metadata": {
+            "sourcePaths": "stubs/sympy-stubs/utilities/lambdify.pyi"
+          },
+          "links": [
+            {
+              "url": "https://github.com/dzackgarza/python-type-stubs/blob/3bb6ad03a720f296dad15564071973c7f68c883f/stubs/sympy-stubs/utilities/lambdify.pyi"
+            }
+          ],
+          "kind": "subsystem"
+        }
+      ],
+      "hash": "gtPYNyl6lA6NwoeLExluIebYmLPPb8qmL9QUVIOt_ns"
+    },
+    "learning": {
+      "_type": "element",
+      "tags": null,
+      "links": null,
+      "_stage": "computed",
+      "sourcePath": "model.c4",
+      "description": null,
+      "title": "Learning and image declaration families",
+      "id": "learning",
+      "autoLayout": {
+        "direction": "TB"
+      },
+      "edges": [
+        {
+          "id": "dxpcye",
+          "parent": "project.sklearn",
+          "source": "project.sklearn.estimators",
+          "target": "project.sklearn.contracts",
+          "label": "Inherit estimator/mixin interfaces",
+          "relations": [
+            "1ub4o3p"
+          ],
+          "color": "gray",
+          "line": "dashed",
+          "head": "normal"
+        },
+        {
+          "id": "8m7us4",
+          "parent": "project.sklearn",
+          "source": "project.sklearn.transforms",
+          "target": "project.sklearn.contracts",
+          "label": "Inherit transformer/estimator interfaces",
+          "relations": [
+            "14d7u90"
+          ],
+          "color": "gray",
+          "line": "dashed",
+          "head": "normal"
+        },
+        {
+          "id": "1ctflk4",
+          "parent": "project.sklearn",
+          "source": "project.sklearn.modeling",
+          "target": "project.sklearn.contracts",
+          "label": "Compose and parameterize estimators",
+          "relations": [
+            "wxvhh1"
+          ],
+          "color": "gray",
+          "line": "dashed",
+          "head": "normal"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "project.sklearn",
+          "parent": null,
+          "level": 0,
+          "children": [
+            "project.sklearn.estimators",
+            "project.sklearn.transforms",
+            "project.sklearn.modeling",
+            "project.sklearn.contracts",
+            "project.sklearn.support"
+          ],
+          "inEdges": [],
+          "outEdges": [],
+          "title": "sklearn declarations",
+          "modelRef": "project.sklearn",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Typed interfaces for sklearn; runtime implementations remain external."
+          },
+          "tags": [
+            "owned"
+          ],
+          "kind": "library",
+          "depth": 1
+        },
+        {
+          "id": "project.sklearn.estimators",
+          "parent": "project.sklearn",
+          "level": 1,
+          "children": [],
+          "inEdges": [],
+          "outEdges": [
+            "dxpcye"
+          ],
+          "title": "Estimator families",
+          "modelRef": "project.sklearn.estimators",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Linear, tree/ensemble, clustering, neighbor, probabilistic and classification/regression estimators."
+          },
+          "tags": [
+            "owned"
+          ],
+          "metadata": {
+            "sourcePaths": "stubs/sklearn/linear_model/_base.pyi"
+          },
+          "links": [
+            {
+              "url": "https://github.com/dzackgarza/python-type-stubs/blob/3bb6ad03a720f296dad15564071973c7f68c883f/stubs/sklearn/linear_model/_base.pyi"
+            }
+          ],
+          "kind": "subsystem"
+        },
+        {
+          "id": "project.sklearn.transforms",
+          "parent": "project.sklearn",
+          "level": 1,
+          "children": [],
+          "inEdges": [],
+          "outEdges": [
+            "8m7us4"
+          ],
+          "title": "Feature and representation transforms",
+          "modelRef": "project.sklearn.transforms",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Preprocessing, extraction/selection, imputation, decomposition and manifold/projection types."
+          },
+          "tags": [
+            "owned"
+          ],
+          "metadata": {
+            "sourcePaths": "stubs/sklearn/preprocessing/_data.pyi"
+          },
+          "links": [
+            {
+              "url": "https://github.com/dzackgarza/python-type-stubs/blob/3bb6ad03a720f296dad15564071973c7f68c883f/stubs/sklearn/preprocessing/_data.pyi"
+            }
+          ],
+          "kind": "subsystem"
+        },
+        {
+          "id": "project.sklearn.modeling",
+          "parent": "project.sklearn",
+          "level": 1,
+          "children": [],
+          "inEdges": [],
+          "outEdges": [
+            "1ctflk4"
+          ],
+          "title": "Pipeline and model evaluation",
+          "modelRef": "project.sklearn.modeling",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Composition, pipeline, search/CV, scoring/metrics, inspection and loss interfaces."
+          },
+          "tags": [
+            "owned"
+          ],
+          "metadata": {
+            "sourcePaths": "stubs/sklearn/pipeline.pyi"
+          },
+          "links": [
+            {
+              "url": "https://github.com/dzackgarza/python-type-stubs/blob/3bb6ad03a720f296dad15564071973c7f68c883f/stubs/sklearn/pipeline.pyi"
+            }
+          ],
+          "kind": "subsystem"
+        },
+        {
+          "id": "project.sklearn.contracts",
+          "parent": "project.sklearn",
+          "level": 1,
+          "children": [],
+          "inEdges": [
+            "dxpcye",
+            "8m7us4",
+            "1ctflk4"
+          ],
+          "outEdges": [],
+          "title": "Estimator base contracts",
+          "modelRef": "project.sklearn.contracts",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "BaseEstimator/mixins, cloning, shared aliases, configuration and exceptions."
+          },
+          "tags": [
+            "owned"
+          ],
+          "metadata": {
+            "sourcePaths": "stubs/sklearn/base.pyi"
+          },
+          "links": [
+            {
+              "url": "https://github.com/dzackgarza/python-type-stubs/blob/3bb6ad03a720f296dad15564071973c7f68c883f/stubs/sklearn/base.pyi"
+            }
+          ],
+          "kind": "subsystem"
+        },
+        {
+          "id": "project.sklearn.support",
+          "parent": "project.sklearn",
+          "level": 1,
+          "children": [],
+          "inEdges": [],
+          "outEdges": [],
+          "title": "Learning-library infrastructure",
+          "modelRef": "project.sklearn.support",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Datasets, utilities/metadata routing, experimental imports and external/build/test helpers."
+          },
+          "tags": [
+            "owned"
+          ],
+          "metadata": {
+            "sourcePaths": "stubs/sklearn/utils/metadata_routing.pyi"
+          },
+          "links": [
+            {
+              "url": "https://github.com/dzackgarza/python-type-stubs/blob/3bb6ad03a720f296dad15564071973c7f68c883f/stubs/sklearn/utils/metadata_routing.pyi"
+            }
+          ],
+          "kind": "subsystem"
+        },
+        {
+          "id": "project.skimage.contracts",
+          "parent": null,
+          "level": 0,
+          "children": [],
+          "inEdges": [],
+          "outEdges": [],
+          "title": "Image-library public contracts",
+          "modelRef": "project.skimage.contracts",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Package-level exports and shared ndarray/type aliases."
+          },
+          "tags": [
+            "owned"
+          ],
+          "metadata": {
+            "sourcePaths": "stubs/skimage/__init__.pyi"
+          },
+          "links": [
+            {
+              "url": "https://github.com/dzackgarza/python-type-stubs/blob/3bb6ad03a720f296dad15564071973c7f68c883f/stubs/skimage/__init__.pyi"
+            }
+          ],
+          "kind": "subsystem"
+        },
+        {
+          "id": "project.skimage.features",
+          "parent": null,
+          "level": 0,
+          "children": [],
+          "inEdges": [],
+          "outEdges": [],
+          "title": "Feature and measurement contracts",
+          "modelRef": "project.skimage.features",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Feature detection/description/matching, region properties and measurements."
+          },
+          "tags": [
+            "owned"
+          ],
+          "metadata": {
+            "sourcePaths": "stubs/skimage/measure/_regionprops.pyi"
+          },
+          "links": [
+            {
+              "url": "https://github.com/dzackgarza/python-type-stubs/blob/3bb6ad03a720f296dad15564071973c7f68c883f/stubs/skimage/measure/_regionprops.pyi"
+            }
+          ],
+          "kind": "subsystem"
+        },
+        {
+          "id": "project.skimage.image",
+          "parent": null,
+          "level": 0,
+          "children": [],
+          "inEdges": [],
+          "outEdges": [],
+          "title": "Image operation contracts",
+          "modelRef": "project.skimage.image",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Morphology, transforms and raster drawing interfaces."
+          },
+          "tags": [
+            "owned"
+          ],
+          "metadata": {
+            "sourcePaths": "stubs/skimage/morphology/binary.pyi"
+          },
+          "links": [
+            {
+              "url": "https://github.com/dzackgarza/python-type-stubs/blob/3bb6ad03a720f296dad15564071973c7f68c883f/stubs/skimage/morphology/binary.pyi"
+            }
+          ],
+          "kind": "subsystem"
+        },
+        {
+          "id": "project.skimage.support",
+          "parent": null,
+          "level": 0,
+          "children": [],
+          "inEdges": [],
+          "outEdges": [],
+          "title": "Image-library infrastructure",
+          "modelRef": "project.skimage.support",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Lazy/version utilities, sample data, future interfaces and scripts."
+          },
+          "tags": [
+            "owned"
+          ],
+          "metadata": {
+            "sourcePaths": "stubs/skimage/_shared/utils.pyi"
+          },
+          "links": [
+            {
+              "url": "https://github.com/dzackgarza/python-type-stubs/blob/3bb6ad03a720f296dad15564071973c7f68c883f/stubs/skimage/_shared/utils.pyi"
+            }
+          ],
+          "kind": "subsystem"
+        }
+      ],
+      "hash": "I0_V_NQ737B3SPeHg8TOYAoGpmYcWvGaVTW53H5bAyM"
+    },
+    "visualization": {
+      "_type": "element",
+      "tags": null,
+      "links": null,
+      "_stage": "computed",
+      "sourcePath": "model.c4",
+      "description": null,
+      "title": "Visualization declaration families",
+      "id": "visualization",
+      "autoLayout": {
+        "direction": "TB"
+      },
+      "edges": [
+        {
+          "id": "al7f6p",
+          "parent": "project.vispy",
+          "source": "project.vispy.app",
+          "target": "project.vispy.rendering",
+          "label": "Refer to GLContext",
+          "relations": [
+            "3gz4wm"
+          ],
+          "color": "gray",
+          "line": "dashed",
+          "head": "normal"
+        },
+        {
+          "id": "172delx",
+          "parent": "project.vispy",
+          "source": "project.vispy.scene",
+          "target": "project.vispy.app",
+          "label": "Declare SceneCanvas extending Canvas",
+          "relations": [
+            "cl6yf7"
+          ],
+          "color": "gray",
+          "line": "dashed",
+          "head": "normal"
+        },
+        {
+          "id": "1y362cn",
+          "parent": "project.vispy",
+          "source": "project.vispy.visuals",
+          "target": "project.vispy.rendering",
+          "label": "Refer to GPU program resources",
+          "relations": [
+            "1be5r4j"
+          ],
+          "color": "gray",
+          "line": "dashed",
+          "head": "normal"
+        },
+        {
+          "id": "1prc9z7",
+          "parent": "project.matplotlib",
+          "source": "project.matplotlib.plotting",
+          "target": "project.matplotlib.artists",
+          "label": "Expose artist-based plotting objects",
+          "relations": [
+            "1pv757a"
+          ],
+          "color": "gray",
+          "line": "dashed",
+          "head": "normal"
+        },
+        {
+          "id": "15x2dj5",
+          "parent": "project.matplotlib",
+          "source": "project.matplotlib.artists",
+          "target": "project.matplotlib.coordinates",
+          "label": "Refer to transform and bounding-box contracts",
+          "relations": [
+            "1xq1hru"
+          ],
+          "color": "gray",
+          "line": "dashed",
+          "head": "normal"
+        },
+        {
+          "id": "sgcaey",
+          "parent": "project.matplotlib",
+          "source": "project.matplotlib.artists",
+          "target": "project.matplotlib.rendering",
+          "label": "Refer to renderer and event contracts",
+          "relations": [
+            "1kv8lkw"
+          ],
+          "color": "gray",
+          "line": "dashed",
+          "head": "normal"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "project.vispy",
+          "parent": null,
+          "level": 0,
+          "children": [
+            "project.vispy.contracts",
+            "project.vispy.support",
+            "project.vispy.scene",
+            "project.vispy.visuals",
+            "project.vispy.app",
+            "project.vispy.rendering"
+          ],
+          "inEdges": [],
+          "outEdges": [],
+          "title": "vispy declarations",
+          "modelRef": "project.vispy",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Typed interfaces for vispy; runtime implementations remain external."
+          },
+          "tags": [
+            "owned"
+          ],
+          "kind": "library",
+          "depth": 1
+        },
+        {
+          "id": "project.vispy.contracts",
+          "parent": "project.vispy",
+          "level": 1,
+          "children": [],
+          "inEdges": [],
+          "outEdges": [],
+          "title": "VisPy public contracts",
+          "modelRef": "project.vispy.contracts",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Root exports and common type aliases."
+          },
+          "tags": [
+            "owned"
+          ],
+          "metadata": {
+            "sourcePaths": "stubs/vispy/__init__.pyi"
+          },
+          "links": [
+            {
+              "url": "https://github.com/dzackgarza/python-type-stubs/blob/3bb6ad03a720f296dad15564071973c7f68c883f/stubs/vispy/__init__.pyi"
+            }
+          ],
+          "kind": "subsystem"
+        },
+        {
+          "id": "project.vispy.support",
+          "parent": "project.vispy",
+          "level": 1,
+          "children": [],
+          "inEdges": [],
+          "outEdges": [],
+          "title": "Display infrastructure contracts",
+          "modelRef": "project.vispy.support",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Events/configuration, IO, external helpers and testing utilities."
+          },
+          "tags": [
+            "owned"
+          ],
+          "metadata": {
+            "sourcePaths": "stubs/vispy/util/event.pyi"
+          },
+          "links": [
+            {
+              "url": "https://github.com/dzackgarza/python-type-stubs/blob/3bb6ad03a720f296dad15564071973c7f68c883f/stubs/vispy/util/event.pyi"
+            }
+          ],
+          "kind": "subsystem"
+        },
+        {
+          "id": "project.matplotlib",
+          "parent": null,
+          "level": 0,
+          "children": [
+            "project.matplotlib.contracts",
+            "project.matplotlib.plotting",
+            "project.matplotlib.artists",
+            "project.matplotlib.coordinates",
+            "project.matplotlib.rendering"
+          ],
+          "inEdges": [],
+          "outEdges": [],
+          "title": "matplotlib declarations",
+          "modelRef": "project.matplotlib",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Typed interfaces for matplotlib; runtime implementations remain external."
+          },
+          "tags": [
+            "owned",
+            "legacy"
+          ],
+          "kind": "library",
+          "depth": 1
+        },
+        {
+          "id": "project.vispy.scene",
+          "parent": "project.vispy",
+          "level": 1,
+          "children": [],
+          "inEdges": [],
+          "outEdges": [
+            "172delx"
+          ],
+          "title": "Scene and plotting contracts",
+          "modelRef": "project.vispy.scene",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "SceneCanvas, nodes/cameras/widgets and high-level plotting."
+          },
+          "tags": [
+            "owned"
+          ],
+          "metadata": {
+            "sourcePaths": "stubs/vispy/scene/canvas.pyi"
+          },
+          "links": [
+            {
+              "url": "https://github.com/dzackgarza/python-type-stubs/blob/3bb6ad03a720f296dad15564071973c7f68c883f/stubs/vispy/scene/canvas.pyi"
+            }
+          ],
+          "kind": "subsystem"
+        },
+        {
+          "id": "project.vispy.visuals",
+          "parent": "project.vispy",
+          "level": 1,
+          "children": [],
+          "inEdges": [],
+          "outEdges": [
+            "1y362cn"
+          ],
+          "title": "Visual and geometry contracts",
+          "modelRef": "project.vispy.visuals",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Visual objects, transforms, meshes/geometry and colors."
+          },
+          "tags": [
+            "owned"
+          ],
+          "metadata": {
+            "sourcePaths": "stubs/vispy/visuals/visual.pyi"
+          },
+          "links": [
+            {
+              "url": "https://github.com/dzackgarza/python-type-stubs/blob/3bb6ad03a720f296dad15564071973c7f68c883f/stubs/vispy/visuals/visual.pyi"
+            }
+          ],
+          "kind": "subsystem"
+        },
+        {
+          "id": "project.matplotlib.contracts",
+          "parent": "project.matplotlib",
+          "level": 1,
+          "children": [],
+          "inEdges": [],
+          "outEdges": [],
+          "title": "Legacy plotting package contracts",
+          "modelRef": "project.matplotlib.contracts",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Configuration, utilities and package-level declarations retained in-tree."
+          },
+          "tags": [
+            "owned"
+          ],
+          "metadata": {
+            "sourcePaths": "stubs/matplotlib/__init__.pyi"
+          },
+          "links": [
+            {
+              "url": "https://github.com/dzackgarza/python-type-stubs/blob/3bb6ad03a720f296dad15564071973c7f68c883f/stubs/matplotlib/__init__.pyi"
+            }
+          ],
+          "kind": "subsystem"
+        },
+        {
+          "id": "project.matplotlib.plotting",
+          "parent": "project.matplotlib",
+          "level": 1,
+          "children": [],
+          "inEdges": [],
+          "outEdges": [
+            "1prc9z7"
+          ],
+          "title": "Figure and axes contracts",
+          "modelRef": "project.matplotlib.plotting",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Pyplot, figures, axes/projections and layout."
+          },
+          "tags": [
+            "owned"
+          ],
+          "metadata": {
+            "sourcePaths": "stubs/matplotlib/figure.pyi"
+          },
+          "links": [
+            {
+              "url": "https://github.com/dzackgarza/python-type-stubs/blob/3bb6ad03a720f296dad15564071973c7f68c883f/stubs/matplotlib/figure.pyi"
+            }
+          ],
+          "kind": "subsystem"
+        },
+        {
+          "id": "project.vispy.app",
+          "parent": "project.vispy",
+          "level": 1,
+          "children": [],
+          "inEdges": [
+            "172delx"
+          ],
+          "outEdges": [
+            "al7f6p"
+          ],
+          "title": "Application and canvas contracts",
+          "modelRef": "project.vispy.app",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Canvas lifecycle, event and application interfaces."
+          },
+          "tags": [
+            "owned"
+          ],
+          "metadata": {
+            "sourcePaths": "stubs/vispy/app/canvas.pyi"
+          },
+          "links": [
+            {
+              "url": "https://github.com/dzackgarza/python-type-stubs/blob/3bb6ad03a720f296dad15564071973c7f68c883f/stubs/vispy/app/canvas.pyi"
+            }
+          ],
+          "kind": "subsystem"
+        },
+        {
+          "id": "project.matplotlib.artists",
+          "parent": "project.matplotlib",
+          "level": 1,
+          "children": [],
+          "inEdges": [
+            "1prc9z7"
+          ],
+          "outEdges": [
+            "15x2dj5",
+            "sgcaey"
+          ],
+          "title": "Artist and interaction contracts",
+          "modelRef": "project.matplotlib.artists",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Drawing artists, containers, legends, animations and widgets."
+          },
+          "tags": [
+            "owned"
+          ],
+          "metadata": {
+            "sourcePaths": "stubs/matplotlib/artist.pyi"
+          },
+          "links": [
+            {
+              "url": "https://github.com/dzackgarza/python-type-stubs/blob/3bb6ad03a720f296dad15564071973c7f68c883f/stubs/matplotlib/artist.pyi"
+            }
+          ],
+          "kind": "subsystem"
+        },
+        {
+          "id": "project.vispy.rendering",
+          "parent": "project.vispy",
+          "level": 1,
+          "children": [],
+          "inEdges": [
+            "al7f6p",
+            "1y362cn"
+          ],
+          "outEdges": [],
+          "title": "GPU resource contracts",
+          "modelRef": "project.vispy.rendering",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "GL context, programs, buffers, textures and GLSL resources."
+          },
+          "tags": [
+            "owned"
+          ],
+          "metadata": {
+            "sourcePaths": "stubs/vispy/gloo/program.pyi"
+          },
+          "links": [
+            {
+              "url": "https://github.com/dzackgarza/python-type-stubs/blob/3bb6ad03a720f296dad15564071973c7f68c883f/stubs/vispy/gloo/program.pyi"
+            }
+          ],
+          "kind": "subsystem"
+        },
+        {
+          "id": "project.matplotlib.coordinates",
+          "parent": "project.matplotlib",
+          "level": 1,
+          "children": [],
+          "inEdges": [
+            "15x2dj5"
+          ],
+          "outEdges": [],
+          "title": "Coordinates and scales",
+          "modelRef": "project.matplotlib.coordinates",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Transforms, paths, triangulation, axes/ticks/units and color mapping."
+          },
+          "tags": [
+            "owned"
+          ],
+          "metadata": {
+            "sourcePaths": "stubs/matplotlib/transforms.pyi"
+          },
+          "links": [
+            {
+              "url": "https://github.com/dzackgarza/python-type-stubs/blob/3bb6ad03a720f296dad15564071973c7f68c883f/stubs/matplotlib/transforms.pyi"
+            }
+          ],
+          "kind": "subsystem"
+        },
+        {
+          "id": "project.matplotlib.rendering",
+          "parent": "project.matplotlib",
+          "level": 1,
+          "children": [],
+          "inEdges": [
+            "sgcaey"
+          ],
+          "outEdges": [],
+          "title": "Backend and text contracts",
+          "modelRef": "project.matplotlib.rendering",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Renderer/canvas backends, fonts, text/mathtext and TeX interfaces."
+          },
+          "tags": [
+            "owned"
+          ],
+          "metadata": {
+            "sourcePaths": "stubs/matplotlib/backend_bases.pyi"
+          },
+          "links": [
+            {
+              "url": "https://github.com/dzackgarza/python-type-stubs/blob/3bb6ad03a720f296dad15564071973c7f68c883f/stubs/matplotlib/backend_bases.pyi"
+            }
+          ],
+          "kind": "subsystem"
+        }
+      ],
+      "hash": "gEIuZYExBMHR24HR33HlSoeE1cq9k0UpXGQIRgES0xs"
+    },
+    "tooling": {
+      "_type": "element",
+      "tags": null,
+      "links": null,
+      "_stage": "computed",
+      "sourcePath": "model.c4",
+      "description": null,
+      "title": "Validation, maintenance and packaging",
+      "id": "tooling",
+      "autoLayout": {
+        "direction": "TB"
+      },
+      "edges": [
+        {
+          "id": "cfwrha",
+          "parent": "project",
+          "source": "project.packaging",
+          "target": "project.validation",
+          "label": "Execute platform checker/stubtest workflow",
+          "relations": [
+            "1c3a0ek"
+          ],
+          "color": "gray",
+          "line": "dashed",
+          "head": "normal"
+        },
+        {
+          "id": "1ttf15k",
+          "parent": null,
+          "source": "project.validation",
+          "target": "checkers",
+          "label": "Run static analysis and mypy.stubtest",
+          "relations": [
+            "1btncy1"
+          ],
+          "color": "gray",
+          "line": "dashed",
+          "head": "normal"
+        },
+        {
+          "id": "1dttri",
+          "parent": null,
+          "source": "project.maintenance",
+          "target": "checkers",
+          "label": "Run explicit Ruff mutation/formatting commands",
+          "relations": [
+            "12bvrh9"
+          ],
+          "color": "gray",
+          "line": "dashed",
+          "head": "normal"
+        },
+        {
+          "id": "n8gtl2",
+          "parent": null,
+          "source": "project.validation",
+          "target": "runtime",
+          "label": "Import installed libraries for stubtest",
+          "relations": [
+            "lusf12"
+          ],
+          "color": "gray",
+          "line": "dashed",
+          "head": "normal"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "project",
+          "parent": null,
+          "level": 0,
+          "children": [
+            "project.packaging",
+            "project.maintenance",
+            "project.validation",
+            "project.workflow"
+          ],
+          "inEdges": [],
+          "outEdges": [
+            "1ttf15k",
+            "1dttri",
+            "n8gtl2"
+          ],
+          "title": "python-type-stubs",
+          "modelRef": "project",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Static declaration sidecars for scientific Python libraries and their validation/maintenance tools."
+          },
+          "tags": [
+            "owned"
+          ],
+          "metadata": {
+            "sourceRevision": "3bb6ad03a720f296dad15564071973c7f68c883f"
+          },
+          "kind": "repository",
+          "depth": 1
+        },
+        {
+          "id": "project.packaging",
+          "parent": "project",
+          "level": 1,
+          "children": [],
+          "inEdges": [],
+          "outEdges": [
+            "cfwrha"
+          ],
+          "title": "Distribution and CI configuration",
+          "modelRef": "project.packaging",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Setuptools sidecar mappings, checker dependencies/options, platform CI and recipes."
+          },
+          "tags": [
+            "owned",
+            "build"
+          ],
+          "metadata": {
+            "sourcePaths": [
+              "pyproject.toml",
+              ".github/",
+              ".vscode/",
+              "justfile",
+              ".gitignore"
+            ]
+          },
+          "links": [
+            {
+              "url": "https://github.com/dzackgarza/python-type-stubs/blob/3bb6ad03a720f296dad15564071973c7f68c883f/pyproject.toml"
+            }
+          ],
+          "kind": "subsystem"
+        },
+        {
+          "id": "project.maintenance",
+          "parent": "project",
+          "level": 1,
+          "children": [],
+          "inEdges": [],
+          "outEdges": [
+            "1dttri"
+          ],
+          "title": "Stub maintenance utilities",
+          "modelRef": "project.maintenance",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Identifier census and explicit Ruff-assisted private re-export rewriting."
+          },
+          "tags": [
+            "owned"
+          ],
+          "metadata": {
+            "sourcePaths": [
+              "utils/",
+              "tests/run_hygiene.py"
+            ]
+          },
+          "links": [
+            {
+              "url": "https://github.com/dzackgarza/python-type-stubs/blob/3bb6ad03a720f296dad15564071973c7f68c883f/utils/remove_private_re_exports.py"
+            }
+          ],
+          "kind": "subsystem"
+        },
+        {
+          "id": "project.validation",
+          "parent": "project",
+          "level": 1,
+          "children": [],
+          "inEdges": [
+            "cfwrha"
+          ],
+          "outEdges": [
+            "1ttf15k",
+            "n8gtl2"
+          ],
+          "title": "Static and runtime-contract tests",
+          "modelRef": "project.validation",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Mypy/Pyright fixtures, stubtest orchestration and exact per-library allowlists."
+          },
+          "tags": [
+            "owned",
+            "test"
+          ],
+          "metadata": {
+            "sourcePaths": [
+              "tests/",
+              "stubs/*/stubtest_allowlist.txt"
+            ]
+          },
+          "links": [
+            {
+              "url": "https://github.com/dzackgarza/python-type-stubs/blob/3bb6ad03a720f296dad15564071973c7f68c883f/tests/run_stubtest.py"
+            }
+          ],
+          "kind": "subsystem"
+        },
+        {
+          "id": "project.workflow",
+          "parent": "project",
+          "level": 1,
+          "children": [],
+          "inEdges": [],
+          "outEdges": [],
+          "title": "Development workflow helpers",
+          "modelRef": "project.workflow",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Feature/template resolution and bounded Markdown section workflow scripts/configuration."
+          },
+          "tags": [
+            "owned",
+            "build"
+          ],
+          "metadata": {
+            "sourcePaths": ".specify/"
+          },
+          "links": [
+            {
+              "url": "https://github.com/dzackgarza/python-type-stubs/blob/3bb6ad03a720f296dad15564071973c7f68c883f/.specify/scripts/bash/setup-plan.sh"
+            }
+          ],
+          "kind": "subsystem"
+        },
+        {
+          "id": "checkers",
+          "parent": null,
+          "level": 0,
+          "children": [],
+          "inEdges": [
+            "1ttf15k",
+            "1dttri"
+          ],
+          "outEdges": [],
+          "title": "Mypy, Pyright and Ruff",
+          "modelRef": "checkers",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Consume static declarations, check runtime compatibility and format/lint source."
+          },
+          "tags": [
+            "external"
+          ],
+          "kind": "library"
+        },
+        {
+          "id": "runtime",
+          "parent": null,
+          "level": 0,
+          "children": [],
+          "inEdges": [
+            "n8gtl2"
+          ],
+          "outEdges": [],
+          "title": "Scientific Python runtime libraries",
+          "modelRef": "runtime",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Installed SymPy, scikit-learn/image, VisPy and dependencies supply executable behavior."
+          },
+          "tags": [
+            "external"
+          ],
+          "kind": "library"
+        }
+      ],
+      "hash": "CUM7Pu75nU7CzLZzEB5lErRXkUmt34cnZ8twJDLo-Gg"
+    }
+  },
+  "deployments": {
+    "elements": {},
+    "relations": {}
+  },
+  "imports": {},
+  "manualLayouts": {}
+}

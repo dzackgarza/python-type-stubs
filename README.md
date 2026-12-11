@@ -1,5 +1,7 @@
 # Python Type Stubs
 
+[Architecture map](ARCHITECTURE.md) — implemented subsystems, source references, diagrams and machine-readable model.
+
 ## Introduction
 
 As the Python team, we are helping to ensure that packages have high-quality type annotations.
